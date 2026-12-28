@@ -1,6 +1,5 @@
 from dataclasses import dataclass, field
 from typing import Dict, List
-import time
 import hashlib
 import json
 
@@ -21,7 +20,7 @@ class InventoryEvent:
     event_type: str      # ITEM_IN | ITEM_OUT | SENSOR_UPDATE
     owner_id: str
 
-    # 🔑 NEW (hash-chain fields)
+    # Hash-chain fields
     prev_hash: str = ""
     current_hash: str = ""
 
@@ -56,7 +55,7 @@ class SKUState:
     unit_value: float
     owner_id: str
 
-    # 🔑 FIFO batch queue for per-batch aging.
+    # FIFO batch queue for per-batch aging.
     # Each entry: {"qty": int, "step": int} — oldest batch is at index 0.
     # Inbound appends to the back; outbound consumes from the front.
     batches: list = field(default_factory=list)

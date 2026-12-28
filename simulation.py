@@ -98,7 +98,7 @@ def _generate_event(wh, inbound_fraction, demand_volatility):
     # ------------------------------
     if inbound:
         sku.stock += qty
-        etype = "inbound"
+        etype = "ITEM_IN"
         # Each inbound shipment becomes a new batch — its age is tracked from
         # the current simulation step, independent of all other batches.
         sku.batches.append({"qty": qty, "step": wh.total_steps})
@@ -110,7 +110,7 @@ def _generate_event(wh, inbound_fraction, demand_volatility):
         # Consume exactly what is available if demand exceeds stock.
         actual_qty = min(qty, sku.stock)
         sku.stock -= actual_qty
-        etype = "outbound"
+        etype = "ITEM_OUT"
 
         # FIFO: deplete the oldest batch first, then move to the next.
         remaining = actual_qty

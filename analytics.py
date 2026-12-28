@@ -21,7 +21,7 @@ def compute_abc_classification(warehouse):
     value_by_sku = defaultdict(float)
 
     for e in warehouse.events:
-        # 🔑 Authoritative outbound events only
+        # Authoritative outbound events only
         if e.event_type in ("outbound", "ITEM_OUT"):
             sku_state = warehouse.skus.get(e.sku)
             if sku_state:
@@ -43,7 +43,6 @@ def compute_abc_classification(warehouse):
     return abc
 
 
-# 🔑 NEW — required for Section V.A (Event Immutability and Validation)
 def validate_ledger(event_ledger):
     """
     Validate hash-chain integrity of the event ledger.

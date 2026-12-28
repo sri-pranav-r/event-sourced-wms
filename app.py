@@ -94,7 +94,7 @@ st.sidebar.button(
     "Inbound Surge",
     on_click=simulate_inbound_surge,
     args=(st.session_state,),
-    use_container_width=True,
+    width="stretch",
 )
 
 all_zero = all(s.stock == 0 for s in wh.skus.values())
@@ -103,7 +103,7 @@ st.sidebar.button(
     "Outbound Surge",
     on_click=simulate_outbound_surge,
     args=(st.session_state,),
-    use_container_width=True,
+    width="stretch",
     disabled=all_zero,
 )
 
@@ -111,7 +111,7 @@ st.sidebar.button(
     "Stabilized Flow",
     on_click=simulate_stabilized_flow,
     args=(st.session_state,),
-    use_container_width=True,
+    width="stretch",
 )
 
 st.sidebar.markdown("---")
@@ -128,7 +128,7 @@ with st.sidebar.expander("Flow Composition"):
 with st.sidebar.expander("Demand & Volatility"):
     demand_volatility = st.slider("Demand volatility", 0.0, 1.0, 0.2)
 
-if st.sidebar.button("Run Manual Simulation Step", use_container_width=True):
+if st.sidebar.button("Run Manual Simulation Step", width="stretch"):
     run_simulation_step(
         st.session_state,
         steps,
@@ -151,7 +151,7 @@ st.sidebar.button(
     "Reset Simulation",
     on_click=_reset_all,
     args=(st.session_state,),
-    use_container_width=True,
+    width="stretch",
 )
 
 
@@ -259,12 +259,12 @@ with tab_inventory:
 
     styled_df = (
         df.style
-        .applymap(aging_color, subset=["Batch Age (d)"])
-        .applymap(_status_color, subset=["Status"])
+        .map(aging_color, subset=["Batch Age (d)"])
+        .map(_status_color, subset=["Status"])
     )
     st.dataframe(
         styled_df,
-        use_container_width=True,
+        width="stretch",
         height=220,
     )
 
@@ -333,7 +333,7 @@ with tab_inventory:
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
                 margin=dict(t=60, b=0),
             )
-            st.plotly_chart(fig_aging, use_container_width=True)
+            st.plotly_chart(fig_aging, width="stretch")
         else:
             st.info("No batch data yet.")
 
@@ -356,8 +356,8 @@ with tab_inventory:
                     return "background-color: #fdecea"
 
             st.dataframe(
-                batch_df.style.applymap(_batch_age_color, subset=["Age (days)"]).hide(axis="index"),
-                use_container_width=True,
+                batch_df.style.map(_batch_age_color, subset=["Age (days)"]).hide(axis="index"),
+                width="stretch",
                 height=380,
             )
         else:
@@ -405,7 +405,7 @@ with tab_inventory:
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
                 margin=dict(t=60, b=0),
             )
-            st.plotly_chart(fig_flow, use_container_width=True)
+            st.plotly_chart(fig_flow, width="stretch")
         else:
             st.info("Run a simulation to see flow data.")
 
@@ -426,7 +426,7 @@ with tab_inventory:
             )
             fig_tl.update_yaxes(rangemode="nonnegative")
             fig_tl.update_layout(margin=dict(t=60, b=0))
-            st.plotly_chart(fig_tl, use_container_width=True)
+            st.plotly_chart(fig_tl, width="stretch")
         else:
             st.info("Run a simulation to see the stock timeline.")
 
@@ -487,7 +487,7 @@ with tab_inventory:
 
         st.dataframe(
             matrix_df.style.apply(_cell_bg, axis=1).format("{:.0f}"),
-            use_container_width=True,
+            width="stretch",
             height=210,
         )
 
@@ -498,17 +498,17 @@ with tab_inventory:
         risk_a = df[(df["ABC"] == "A") & (df["Status"] == "Reorder")]
         if not risk_a.empty:
             st.error("A-class SKUs at reorder risk")
-            st.dataframe(risk_a[["SKU", "Current Stock", "Reorder Point"]], use_container_width=True)
+            st.dataframe(risk_a[["SKU", "Current Stock", "Reorder Point"]], width="stretch")
 
         stockouts = df[df["Current Stock"] == 0]
         if not stockouts.empty:
             st.warning("Stockouts detected")
-            st.dataframe(stockouts[["SKU", "Company"]], use_container_width=True)
+            st.dataframe(stockouts[["SKU", "Company"]], width="stretch")
 
         slow = df[df["Batch Age (d)"] > 30]
         if not slow.empty:
             st.warning("Slow-moving inventory detected")
-            st.dataframe(slow[["SKU", "Current Stock", "Batch Age (d)"]], use_container_width=True)
+            st.dataframe(slow[["SKU", "Current Stock", "Batch Age (d)"]], width="stretch")
 
         if risk_a.empty and stockouts.empty and slow.empty:
             st.success("No critical inventory risks detected.")
@@ -589,10 +589,10 @@ with tab_forecasts:
 
             st.dataframe(
                 forecast_df.style
-                    .applymap(_risk_bg, subset=["Risk"])
+                    .map(_risk_bg, subset=["Risk"])
                     .format({"Avg Demand / Step": "{:.2f}"})
                     .hide(axis="index"),
-                use_container_width=True,
+                width="stretch",
                 height=260,
             )
 
@@ -636,7 +636,7 @@ with tab_forecasts:
                 height=320,
                 margin=dict(t=60, b=0),
             )
-            st.plotly_chart(fig_runway, use_container_width=True)
+            st.plotly_chart(fig_runway, width="stretch")
 
         st.markdown("---")
 
@@ -670,7 +670,7 @@ with tab_forecasts:
             )
             fig_proj.update_yaxes(rangemode="nonnegative")
             fig_proj.update_layout(margin=dict(t=10, b=0))
-            st.plotly_chart(fig_proj, use_container_width=True)
+            st.plotly_chart(fig_proj, width="stretch")
 
 
 # ======================================================
@@ -691,7 +691,7 @@ with tab_ledger:
         # Validation button
         col_btn, col_status = st.columns([1, 3])
         with col_btn:
-            run_val = st.button("Run Ledger Validation", use_container_width=True)
+            run_val = st.button("Run Ledger Validation", width="stretch")
 
         if run_val:
             is_valid, first_mismatch = validate_ledger_detailed(display_events)
@@ -765,7 +765,7 @@ with tab_ledger:
 
         st.dataframe(
             ledger_df.style.apply(_highlight_invalid, axis=1).hide(axis="index"),
-            use_container_width=True,
+            width="stretch",
         )
 
 
@@ -853,7 +853,7 @@ with tab_iot:
 
             st.dataframe(
                 sensor_df.style.apply(_sensor_row_bg, axis=1).hide(axis="index"),
-                use_container_width=True,
+                width="stretch",
                 height=420,
             )
 
@@ -881,7 +881,7 @@ with tab_iot:
                 annotation_position="top right",
             )
             fig_iot.update_layout(margin=dict(t=20, b=0))
-            st.plotly_chart(fig_iot, use_container_width=True)
+            st.plotly_chart(fig_iot, width="stretch")
 
 
 # ======================================================
@@ -910,7 +910,7 @@ Each size is tested five times and the average is shown.
 
     EVENT_COUNTS = [1_000, 5_000, 10_000, 50_000]
 
-    if st.button("Run Benchmark", use_container_width=False):
+    if st.button("Run Benchmark", width="content"):
         with st.spinner("Running benchmark — this may take a few seconds for 50 000 events..."):
             bench_results = benchmark_replay(EVENT_COUNTS)
 
@@ -923,7 +923,7 @@ Each size is tested five times and the average is shown.
             "Validation Time (ms)": "Hash Validation (ms)",
         })
 
-        st.dataframe(bench_df_display, use_container_width=True)
+        st.dataframe(bench_df_display, width="stretch")
 
         fig_bench = px.line(
             bench_df_display,
@@ -933,7 +933,7 @@ Each size is tested five times and the average is shown.
             title="How replay and hash-validation time scale with ledger size",
             labels={"value": "Time (ms)", "variable": "Operation"},
         )
-        st.plotly_chart(fig_bench, use_container_width=True)
+        st.plotly_chart(fig_bench, width="stretch")
 
         st.download_button(
             label="Export Results (CSV)",
@@ -1043,7 +1043,7 @@ with tab_dispute:
 
                 st.dataframe(
                     pd.DataFrame(history_rows).style.apply(_highlight_tampered, axis=1),
-                    use_container_width=True,
+                    width="stretch",
                     height=370,
                 )
             else:
@@ -1104,7 +1104,7 @@ with tab_dispute:
                     margin=dict(t=60, b=0),
                 )
                 fig_disp.update_yaxes(rangemode="nonnegative")
-                st.plotly_chart(fig_disp, use_container_width=True)
+                st.plotly_chart(fig_disp, width="stretch")
 
         st.markdown("---")
 
@@ -1151,7 +1151,7 @@ with tab_dispute:
                     value=te.quantity * 3 + 5,
                     key="tamper_new_qty",
                 )
-                if st.button("Inject Tamper", use_container_width=True):
+                if st.button("Inject Tamper", width="stretch"):
                     st.session_state.ledger_fault = {
                         "index": selected_event_idx,
                         "modified_qty": int(new_qty),
@@ -1162,7 +1162,7 @@ with tab_dispute:
 
             if _active_fault:
                 st.warning(f"Active tamper at event index {_active_fault['index']}.")
-                if st.button("Reset Tamper", use_container_width=True):
+                if st.button("Reset Tamper", width="stretch"):
                     st.session_state.ledger_fault = None
                     st.rerun()
 
@@ -1173,7 +1173,7 @@ with tab_dispute:
                 "If any record was silently modified, the chain breaks and "
                 "the first mismatched event is identified."
             )
-            if st.button("Run Hash Verification", use_container_width=True):
+            if st.button("Run Hash Verification", width="stretch"):
                 is_v, first_m = validate_ledger_detailed(display_events)
                 if is_v:
                     st.success("Chain verified — no tampering detected across the full ledger.")
